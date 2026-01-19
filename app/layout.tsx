@@ -1,3 +1,16 @@
+export const metadata: Metadata = {
+  title: "Card Optimizer",
+  description: "Find the best card for every store",
+  manifest: "/manifest.json",
+  themeColor: "#111827",
+  icons: {
+    apple: "/icons/icon-192.png",
+    icon: [
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" }
+    ]
+  }
+};
 import type { Metadata } from "next";
 import AuthBar from "./components/AuthBar";
 import { Geist, Geist_Mono } from "next/font/google";
