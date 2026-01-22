@@ -190,7 +190,7 @@ export default function SetupPage() {
     }
   }
 
-  // ✅ STEP 2 CHANGE: signed-out state should guide to login page, not "auth missing"
+  // ✅ signed-out state should guide to login page, not "auth missing"
   if (!userId) {
     return (
       <main>
@@ -219,12 +219,7 @@ export default function SetupPage() {
 
   return (
     <main>
-      <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between" }}>
-        <h1 style={{ marginTop: 0, marginBottom: 6 }}>Select your cards</h1>
-        <Link href="/checkout" style={{ fontSize: 14 }}>
-          Go to Checkout
-        </Link>
-      </div>
+      <h1 style={{ marginTop: 0, marginBottom: 6 }}>Select your cards</h1>
 
       <p style={{ opacity: 0.8, marginTop: 6 }}>
         Select the cards you own. We’ll only rank those cards on the Result page.
@@ -255,74 +250,103 @@ export default function SetupPage() {
           }}
         />
 
-        <div
-          style={{
-            display: "flex",
-            gap: 10,
-            flexWrap: "wrap",
-            marginTop: 12,
-            alignItems: "center",
-            justifyContent: "space-between",
-          }}
-        >
-          <div style={{ fontSize: 13, color: "#6b7280" }}>
+        <div style={{ marginTop: 12 }}>
+          <div style={{ fontSize: 13, color: "#6b7280", textAlign: "center" }}>
             <b style={{ color: "#111827" }}>Selected:</b> {selected.size}{" "}
             {hasChanges && <span style={{ color: "#b00020" }}>• Unsaved changes</span>}
             {!hasChanges && savedSelected.size > 0 && <span> • Up to date</span>}
           </div>
 
-          <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-            <button
-              type="button"
-              onClick={selectAllFiltered}
-              style={{
-                padding: "10px 12px",
-                borderRadius: 12,
-                border: "1px solid #e5e7eb",
-                background: "#fff",
-                color: "#111827",
-                cursor: "pointer",
-              }}
-            >
-              Select all (filtered)
-            </button>
+          {/* Buttons row — centered */}
+          <div style={{ display: "flex", justifyContent: "center", marginTop: 10 }}>
+            <div style={{ display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "center" }}>
+              {/* ~10% smaller */}
+              <button
+                type="button"
+                onClick={selectAllFiltered}
+                style={{
+                  padding: "9px 11px",
+                  borderRadius: 12,
+                  border: "1px solid #e5e7eb",
+                  background: "#fff",
+                  color: "#111827",
+                  cursor: "pointer",
+                  fontSize: 13,
+                }}
+              >
+                Select all (filtered)
+              </button>
 
-            <button
-              type="button"
-              onClick={clearFiltered}
-              style={{
-                padding: "10px 12px",
-                borderRadius: 12,
-                border: "1px solid #e5e7eb",
-                background: "#fff",
-                color: "#111827",
-                cursor: "pointer",
-              }}
-            >
-              Clear (filtered)
-            </button>
+              {/* ~10% smaller */}
+              <button
+                type="button"
+                onClick={clearFiltered}
+                style={{
+                  padding: "9px 11px",
+                  borderRadius: 12,
+                  border: "1px solid #e5e7eb",
+                  background: "#fff",
+                  color: "#111827",
+                  cursor: "pointer",
+                  fontSize: 13,
+                }}
+              >
+                Clear (filtered)
+              </button>
 
-            <button
-              type="button"
-              onClick={saveSelection}
-              disabled={!hasChanges || saving}
+              {/* ~10% smaller */}
+              <button
+                type="button"
+                onClick={saveSelection}
+                disabled={!hasChanges || saving}
+                style={{
+                  padding: "9px 13px",
+                  borderRadius: 12,
+                  border: "none",
+                  background: !hasChanges || saving ? "#e5e7eb" : "#111827",
+                  color: !hasChanges || saving ? "#6b7280" : "#fff",
+                  cursor: !hasChanges || saving ? "not-allowed" : "pointer",
+                  fontWeight: 800,
+                  fontSize: 13,
+                }}
+              >
+                {saving ? "Saving..." : "Save"}
+              </button>
+            </div>
+          </div>
+
+          {/* Go to Checkout — centered + button style, SAME size as old Save (10px 14px) */}
+          <div style={{ display: "flex", justifyContent: "center", marginTop: 10 }}>
+            <Link
+              href="/checkout"
               style={{
+                display: "inline-block",
                 padding: "10px 14px",
                 borderRadius: 12,
-                border: "none",
-                background: !hasChanges || saving ? "#e5e7eb" : "#111827",
-                color: !hasChanges || saving ? "#6b7280" : "#fff",
-                cursor: !hasChanges || saving ? "not-allowed" : "pointer",
+                border: "1px solid #e5e7eb",
+                background: "#fff",
+                color: "#111827",
                 fontWeight: 800,
+                textDecoration: "none",
+                opacity: savedSelected.size > 0 ? 1 : 0.45,
+                pointerEvents: savedSelected.size > 0 ? "auto" : "none",
+                fontSize: 13,
               }}
             >
-              {saving ? "Saving..." : "Save"}
-            </button>
+              Go to Checkout →
+            </Link>
           </div>
         </div>
 
         {msg && (
-          <div style={{ marginTop: 12, fontSize: 13, color: msg.includes("Saved") ? "green" : "#b00020" }}>
+          <div
+            style={{
+              marginTop: 12,
+              fontSize: 13,
+              color: msg.includes("Saved") ? "green" : "#b00020",
+              textAlign: "center",
+            }}
+          >
             {msg}
           </div>
         )}
